@@ -1,0 +1,45 @@
+﻿        height=180,
+        placeholder="Example: The customer is very happy with our service."
+    )
+
+    if st.button("ðŸ§  Run NLP Analysis", type="primary"):
+
+        if not text.strip():
+            st.warning("Please enter text.")
+        else:
+            analyzer = TextAnalyzer()
+            sentiment = SentimentAnalyzer()
+            advanced = AdvancedNLP()
+
+            result = sentiment.analyze(text)
+            stats = analyzer.statistics(text)
+            keywords = analyzer.keywords(text, 10)
+            summary = advanced.text_summary(text)
+
+            st.subheader("ðŸ˜Š Sentiment")
+            c1, c2, c3 = st.columns(3)
+            c1.metric("Sentiment", result["sentiment"])
+            c2.metric("Polarity", round(result["polarity"], 3))
+            c3.metric("Subjectivity", round(result["subjectivity"], 3))
+
+            st.subheader("ðŸ“ Text Statistics")
+            c1, c2, c3, c4 = st.columns(4)
+            c1.metric("Characters", stats["characters"])
+            c2.metric("Words", stats["words"])
+            c3.metric("Unique Words", stats["unique_words"])
+            c4.metric("Sentences", stats["sentences"])
+
+            st.subheader("ðŸ”‘ Top Keywords")
+            keyword_df = pd.DataFrame(
+                keywords,
+                columns=["Keyword", "Frequency"]
+            )
+            st.dataframe(
+                keyword_df,
+                width="stretch",
+                hide_index=True
+            )
+
+            st.subheader("ðŸ§  Advanced NLP Summary")
+            st.json(summary)
+

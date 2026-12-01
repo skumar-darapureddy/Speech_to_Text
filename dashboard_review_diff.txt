@@ -1,0 +1,808 @@
+﻿diff --git a/voxintel_dashboard.py b/voxintel_dashboard.py
+index 95ed47f..489784c 100644
+--- a/voxintel_dashboard.py
++++ b/voxintel_dashboard.py
+@@ -1,4 +1,4 @@
+-∩╗┐import streamlit as st
++import streamlit as st
+ import pandas as pd
+ import io
+ import ast
+@@ -30,7 +30,7 @@ from business.sales_forecasting import SalesForecaster
+ 
+ st.set_page_config(
+     page_title="VOXINTEL",
+-    page_icon="├â┬░├à┬╕├à┬╜├óΓÇ₧┬ó├â┬»├é┬╕├é┬Å",
++    page_icon="≡ƒÄÖ∩╕Å",
+     layout="wide",
+     initial_sidebar_state="expanded"
+ )
+@@ -153,16 +153,16 @@ def display_event_cards(events):
+         return
+ 
+     event_styles = {
+-        "Meeting": ("MEETING", "??", "#2563EB"),
+-        "Reminder": ("REMINDER", "??", "#D97706"),
+-        "Call": ("CALL", "??", "#059669"),
+-        "Task": ("TASK", "??", "#7C3AED"),
+-        "Question": ("QUESTION", "?", "#0891B2"),
+-        "Time": ("TIME", "??", "#64748B"),
+-        "Date": ("DATE", "??", "#64748B"),
+-        "Location": ("LOCATION", "??", "#64748B"),
+-        "Phone": ("PHONE", "??", "#64748B"),
+-        "Amount": ("AMOUNT", "??", "#64748B"),
++        "Meeting": ("MEETING", "≡ƒôà", "#2563EB"),
++        "Reminder": ("REMINDER", "ΓÅ░", "#D97706"),
++        "Call": ("CALL", "≡ƒô₧", "#059669"),
++        "Task": ("TASK", "Γ£à", "#7C3AED"),
++        "Question": ("QUESTION", "Γ¥ô", "#0891B2"),
++        "Time": ("TIME", "≡ƒòÆ", "#64748B"),
++        "Date": ("DATE", "≡ƒôå", "#64748B"),
++        "Location": ("LOCATION", "≡ƒôì", "#64748B"),
++        "Phone": ("PHONE", "≡ƒô▒", "#64748B"),
++        "Amount": ("AMOUNT", "≡ƒÆ░", "#64748B"),
+     }
+ 
+     field_labels = [
+@@ -204,7 +204,7 @@ def display_event_cards(events):
+ 
+         title, icon, accent = event_styles.get(
+             event_type,
+-            (event_type.upper(), "?", "#64748B")
++            (event_type.upper(), "≡ƒö╣", "#64748B")
+         )
+ 
+         details = [
+@@ -269,7 +269,7 @@ memory = ConversationMemory()
+ # ============================================================
+ 
+ st.markdown(
+-    '<div class="main-title">├â┬░├à┬╕├à┬╜├óΓÇ₧┬ó├â┬»├é┬╕├é┬Å VOXINTEL</div>',
++    '<div class="main-title">≡ƒÄÖ∩╕Å VOXINTEL</div>',
+     unsafe_allow_html=True
+ )
+ 
+@@ -285,31 +285,31 @@ st.markdown(
+ # SIDEBAR
+ # ============================================================
+ 
+-st.sidebar.title("├â┬░├à┬╕├à┬╜├óΓÇ₧┬ó├â┬»├é┬╕├é┬Å VOXINTEL")
++st.sidebar.title("≡ƒÄÖ∩╕Å VOXINTEL")
+ st.sidebar.markdown("### AI + Data Science Platform")
+ st.sidebar.markdown("---")
+ 
+ page = st.sidebar.radio(
+     "Navigation",
+     [
+-        "├â┬░├à┬╕├óΓé¼┼ô├à┬á Dashboard",
+-        "├â┬░├à┬╕├à┬╜├óΓÇ₧┬ó├â┬»├é┬╕├é┬Å Speech-to-Text",
+-        "├â┬░├à┬╕├é┬º├é┬á Conversation Intelligence",
+-        "├â┬░├à┬╕├ï┼ô├à┬á Sentiment & NLP",
+-        "├â┬░├à┬╕├óΓé¼╦£├é┬Ñ Customer Segmentation",
+-        "├â┬░├à┬╕├à┬í├é┬¿ Fraud Detection",
+-        "├â┬░├à┬╕├óΓé¼┼ô├ïΓÇá Sales Forecasting",
+-        "├â┬░├à┬╕├óΓé¼┼ô├à┬á Business Analytics",
+-        "├â┬░├à┬╕├óΓé¼┬¥├é┬¼ EDA & Statistics",
+-        "├â┬░├à┬╕├é┬ñ├óΓé¼ΓÇ£ Machine Learning",
+-        "├â┬░├à┬╕├óΓé¼┬ó├é┬╕├â┬»├é┬╕├é┬Å Knowledge Graph",
+-        "├â┬░├à┬╕├óΓé¼Γäó├é┬╛ Conversation Database",
+-        "├â┬░├à┬╕├óΓé¼┼ô├ïΓÇá Analytics"
+-    ]
++        "\U0001F4CA Dashboard",
++        "\U0001F399\ufe0f Speech-to-Text",
++        "\U0001F9E0 Conversation Intelligence",
++        "\U0001F60A Sentiment & NLP",
++        "\U0001F465 Customer Segmentation",
++        "\U0001F6A8 Fraud Detection",
++        "\U0001F4C8 Sales Forecasting",
++        "\U0001F4BC Business Analytics",
++        "\U0001F4CB EDA & Statistics",
++        "\U0001F4CA Machine Learning",
++        "\U0001F578 Knowledge Graph",
++        "\U0001F5C4 Conversation Database",
++        "\U0001F4CA Analytics"
++]
+ )
+ 
+ st.sidebar.markdown("---")
+-st.sidebar.success("├â┬░├à┬╕├à┬╕├é┬ó System Online")
++st.sidebar.success("\U0001F7E2 System Online")
+ st.sidebar.metric("Conversations", len(df))
+ 
+ total_words_sidebar = (
+@@ -320,7 +320,7 @@ st.sidebar.metric("Total Words", total_words_sidebar)
+ 
+ st.sidebar.markdown("---")
+ st.sidebar.caption(
+-    "Speech ├â┬ó├óΓé¼┬á├óΓé¼Γäó NLP ├â┬ó├óΓé¼┬á├óΓé¼Γäó Intelligence ├â┬ó├óΓé¼┬á├óΓé¼Γäó Data Science ├â┬ó├óΓé¼┬á├óΓé¼Γäó Business Insights"
++    "Speech \u2192 NLP \u2192 Intelligence \u2192 Data Science \u2192 Business Insights"
+ )
+ 
+ 
+@@ -328,10 +328,9 @@ st.sidebar.caption(
+ # DASHBOARD
+ # ============================================================
+ 
+-if page == "├â┬░├à┬╕├óΓé¼┼ô├à┬á Dashboard":
+-
+-    st.header("├â┬░├à┬╕├óΓé¼┼ô├à┬á VOXINTEL Dashboard")
++if page == "\U0001F4CA Dashboard":
+ 
++    st.header("\U0001F4CA VOXINTEL Dashboard")
+     total_conversations = len(df)
+ 
+     if not df.empty:
+@@ -354,16 +353,16 @@ if page == "├â┬░├à┬╕├óΓé¼┼ô├à┬á Dashboard":
+         total_events = 0
+ 
+     col1, col2, col3, col4 = st.columns(4)
+-    col1.metric("├â┬░├à┬╕├óΓé¼Γäó├é┬¼ Conversations", total_conversations)
+-    col2.metric("├â┬░├à┬╕├óΓé¼┼ô├é┬¥ Total Words", total_words)
+-    col3.metric("├â┬░├à┬╕├óΓé¼╦£├é┬ñ Speakers", total_speakers)
+-    col4.metric("├â┬░├à┬╕├àΓÇÖ├é┬É Languages", total_languages)
++    col1.metric("Conversations", total_conversations)
++    col2.metric("Total Words", total_words)
++    col3.metric("Speakers", total_speakers)
++    col4.metric("Languages", total_languages)
+ 
+     col1, col2, col3, col4 = st.columns(4)
+-    col1.metric("├â┬░├à┬╕├óΓé¼┼ô├à┬á Average Words", round(average_words, 2))
+-    col2.metric("├â┬░├à┬╕├é┬º├é┬á Total Events", total_events)
+-    col3.metric("├â┬░├à┬╕├óΓé¼Γäó├é┬╛ Database Rows", len(df))
+-    col4.metric("├â┬░├à┬╕├à┬╕├é┬ó System", "Online")
++    col1.metric("Average Words", round(average_words, 2))
++    col2.metric("Total Events", total_events)
++    col3.metric("Database Rows", len(df))
++    col4.metric("System", "Online")
+ 
+     st.markdown("---")
+ 
+@@ -371,18 +370,18 @@ if page == "├â┬░├à┬╕├óΓé¼┼ô├à┬á Dashboard":
+         col1, col2 = st.columns(2)
+ 
+         with col1:
+-            st.subheader("├â┬░├à┬╕├àΓÇÖ├é┬É Language Distribution")
++            st.subheader("Language Distribution")
+             st.bar_chart(
+                 df["language"].fillna("Unknown").value_counts()
+             )
+ 
+         with col2:
+-            st.subheader("├â┬░├à┬╕├óΓé¼╦£├é┬ñ Speaker Activity")
++            st.subheader("Speaker Activity")
+             st.bar_chart(
+                 df["speaker"].fillna("Unknown").value_counts()
+             )
+ 
+-        st.subheader("├â┬░├à┬╕├é┬º├é┬á Event Statistics")
++        st.subheader("Event Statistics")
+         counts = event_counts(df)
+         if counts:
+             event_df = pd.DataFrame(
+@@ -393,7 +392,7 @@ if page == "├â┬░├à┬╕├óΓé¼┼ô├à┬á Dashboard":
+         else:
+             st.info("No events detected yet.")
+ 
+-        st.subheader("├â┬░├à┬╕├óΓé¼┼ô├ïΓÇá Conversation Trend")
++        st.subheader("Conversation Trend")
+ 
+         trend_df = df.copy()
+ 
+@@ -405,20 +404,87 @@ if page == "├â┬░├à┬╕├óΓé¼┼ô├à┬á Dashboard":
+             trend_df = trend_df.dropna(subset=["timestamp"])
+ 
+             if not trend_df.empty:
+-                trend_df["Date"] = trend_df["timestamp"].dt.date
+                 daily_trend = (
+-                    trend_df.groupby("Date")
++                    trend_df
++                    .set_index("timestamp")
++                    .resample("D")
+                     .size()
+                     .rename("Conversations")
++                    .rename_axis("Date")
++                    .reset_index()
++                )
++
++                import plotly.express as px
++
++                fig = px.line(
++                    daily_trend,
++                    x="Date",
++                    y="Conversations",
++                    markers=True,
++                    title="Daily Conversation Activity",
++                    labels={
++                        "Date": "Date",
++                        "Conversations": "Number of Conversations"
++                    },
++                    hover_data={
++                        "Date": "|%d %b %Y",
++                        "Conversations": True
++                    }
++                )
++
++                fig.update_traces(
++                    line=dict(width=3),
++                    marker=dict(size=8),
++                    hovertemplate=(
++                        "<b>%{x|%d %b %Y}</b><br>"
++                        "Conversations: %{y}"
++                        "<extra></extra>"
++                    )
++                )
++
++                tickvals = daily_trend["Date"].iloc[::7].tolist()
++                if tickvals[-1] != daily_trend["Date"].iloc[-1]:
++                    tickvals.append(daily_trend["Date"].iloc[-1])
++
++                fig.update_layout(
++                    height=380,
++                    template="plotly_white",
++                    hovermode="x unified",
++                    margin=dict(l=20, r=20, t=55, b=20),
++                    xaxis=dict(
++                        title="Date",
++                        tickformat="%b %d",
++                        tickangle=-30,
++                        tickmode="array",
++                        tickvals=tickvals,
++                        ticktext=[
++                            date.strftime("%b %d") for date in tickvals
++                        ],
++                        range=[
++                            daily_trend["Date"].min(),
++                            daily_trend["Date"].max()
++                        ],
++                        showgrid=False
++                    ),
++                    yaxis=dict(
++                        title="Conversations",
++                        rangemode="tozero",
++                        dtick=1,
++                        gridcolor="rgba(128,128,128,0.15)"
++                    )
+                 )
+ 
+-                st.line_chart(daily_trend)
++                st.plotly_chart(
++                    fig,
++                    width="stretch",
++                    config={"displayModeBar": True}
++                )
+             else:
+                 st.info("Not enough timestamp data for a trend chart.")
+         else:
+             st.info("Timestamp data is not available.")
+ 
+-        st.subheader("├â┬░├à┬╕├óΓé¼┬ó├óΓé¼Γäó Recent Conversations")
++        st.subheader("Recent Conversations")
+         recent = df.head(10)[
+             ["id", "timestamp", "transcript", "language", "speaker"]
+         ]
+@@ -431,15 +497,15 @@ if page == "├â┬░├à┬╕├óΓé¼┼ô├à┬á Dashboard":
+         )
+ 
+     st.markdown("---")
+-    st.subheader("├â┬░├à┬╕├à┬í├óΓÇÜ┬¼ Data Science Platform")
++    st.subheader("Data Science Platform")
+ 
+     cards = [
+-        ("├â┬░├à┬╕├ï┼ô├à┬á NLP", "Text analysis, keywords and sentiment"),
+-        ("├â┬░├à┬╕├óΓé¼╦£├é┬Ñ Segmentation", "RFM customer intelligence"),
+-        ("├â┬░├à┬╕├à┬í├é┬¿ Fraud", "Machine-learning risk detection"),
+-        ("├â┬░├à┬╕├óΓé¼┼ô├ïΓÇá Forecasting", "Sales trend and prediction"),
+-        ("├â┬░├à┬╕├óΓé¼┬¥├é┬¼ EDA", "Data quality and statistics"),
+-        ("├â┬░├à┬╕├é┬ñ├óΓé¼ΓÇ£ ML", "Classification and regression")
++        ("NLP", "Text analysis, keywords and sentiment"),
++        ("Segmentation", "RFM customer intelligence"),
++        ("Fraud", "Machine-learning risk detection"),
++        ("Forecasting", "Sales trend and prediction"),
++        ("EDA", "Data quality and statistics"),
++        ("ML", "Classification and regression")
+     ]
+ 
+     cols = st.columns(3)
+@@ -452,7 +518,7 @@ if page == "├â┬░├à┬╕├óΓé¼┼ô├à┬á Dashboard":
+ # SPEECH TO TEXT
+ # ============================================================
+ 
+-elif page == "├â┬░├à┬╕├à┬╜├óΓÇ₧┬ó├â┬»├é┬╕├é┬Å Speech-to-Text":
++elif page == "≡ƒÄÖ∩╕Å Speech-to-Text":
+ 
+     st.header("Speech-to-Text")
+     st.write("Record your voice and convert it into conversation intelligence.")
+@@ -656,13 +722,13 @@ elif page == "├â┬░├à┬╕├à┬╜├óΓÇ₧┬ó├â┬»├é┬╕├é┬Å Speech-to-Text":
+ 
+ elif "Conversation Intelligence" in page:
+ 
+-    st.header("?? Conversation Intelligence")
++    st.header("≡ƒºá Conversation Intelligence")
+     st.write(
+         "Analyze saved and new conversations using language detection, "
+         "speaker identification and event extraction."
+     )
+ 
+-    st.subheader("?? Analyze Saved Conversations")
++    st.subheader("≡ƒôé Analyze Saved Conversations")
+ 
+     if df.empty:
+         st.info("No saved conversations are available in the database.")
+@@ -684,11 +750,11 @@ elif "Conversation Intelligence" in page:
+             selected_row.get("transcript", "")
+         ).strip()
+ 
+-        with st.expander("?? View Saved Transcript", expanded=True):
++        with st.expander("≡ƒôä View Saved Transcript", expanded=True):
+             st.write(saved_transcript)
+ 
+         if st.button(
+-            "?? Analyze Selected Conversation",
++            "≡ƒöì Analyze Selected Conversation",
+             type="primary",
+             key="ci_analyze_saved"
+         ):
+@@ -720,17 +786,17 @@ elif "Conversation Intelligence" in page:
+                     st.success("Saved conversation analyzed successfully!")
+ 
+                     col1, col2, col3 = st.columns(3)
+-                    col1.metric("?? Language", language)
+-                    col2.metric("?? Speaker", speaker)
++                    col1.metric("≡ƒîÉ Language", language)
++                    col2.metric("≡ƒÄÖ∩╕Å Speaker", speaker)
+                     col3.metric(
+-                        "?? Events",
++                        "≡ƒôî Events",
+                         len(events) if events is not None else 0
+                     )
+ 
+-                    st.subheader("?? Transcript")
++                    st.subheader("≡ƒô¥ Transcript")
+                     st.write(saved_transcript)
+ 
+-                    st.subheader("?? Extracted Events")
++                    st.subheader("ΓÜí Extracted Events")
+ 
+                     display_event_cards(events)
+ 
+@@ -738,7 +804,7 @@ elif "Conversation Intelligence" in page:
+                     st.error(f"Conversation analysis failed: {exc}")
+ 
+     st.divider()
+-    st.subheader("?? Analyze New Text")
++    st.subheader("Γ£¿ Analyze New Text")
+ 
+     text_input = st.text_area(
+         "Enter conversation text",
+@@ -751,7 +817,7 @@ elif "Conversation Intelligence" in page:
+     )
+ 
+     if st.button(
+-        "?? Analyze New Text",
++        "Γ£¿ Analyze New Text",
+         key="ci_analyze_manual"
+     ):
+         if not text_input.strip():
+@@ -765,17 +831,17 @@ elif "Conversation Intelligence" in page:
+                 st.success("Conversation analyzed successfully!")
+ 
+                 col1, col2, col3 = st.columns(3)
+-                col1.metric("?? Language", language)
+-                col2.metric("?? Speaker", speaker)
++                col1.metric("≡ƒîÉ Language", language)
++                col2.metric("≡ƒÄÖ∩╕Å Speaker", speaker)
+                 col3.metric(
+-                    "?? Events",
++                    "≡ƒôî Events",
+                     len(events) if events is not None else 0
+                 )
+ 
+-                st.subheader("?? Transcript")
++                st.subheader("≡ƒô¥ Transcript")
+                 st.write(text_input)
+ 
+-                st.subheader("?? Extracted Events")
++                st.subheader("ΓÜí Extracted Events")
+ 
+                 display_event_cards(events)
+ 
+@@ -783,9 +849,9 @@ elif "Conversation Intelligence" in page:
+                 st.error(f"Conversation analysis failed: {exc}")
+ 
+ 
+-elif page == "├â┬░├à┬╕├ï┼ô├à┬á Sentiment & NLP":
++elif page == "\U0001F60A Sentiment & NLP":
+ 
+-    st.header("├â┬░├à┬╕├ï┼ô├à┬á Sentiment & NLP")
++    st.header("≡ƒÿè Sentiment & NLP")
+     st.write(
+         "Analyze conversation text using NLP, sentiment analysis, "
+         "keywords and text statistics."
+@@ -797,7 +863,7 @@ elif page == "├â┬░├à┬╕├ï┼ô├à┬á Sentiment & NLP":
+         placeholder="Example: The customer is very happy with our service."
+     )
+ 
+-    if st.button("├â┬░├à┬╕├é┬º├é┬á Run NLP Analysis", type="primary"):
++    if st.button("≡ƒºá Run NLP Analysis", type="primary"):
+ 
+         if not text.strip():
+             st.warning("Please enter text.")
+@@ -811,20 +877,20 @@ elif page == "├â┬░├à┬╕├ï┼ô├à┬á Sentiment & NLP":
+             keywords = analyzer.keywords(text, 10)
+             summary = advanced.text_summary(text)
+ 
+-            st.subheader("├â┬░├à┬╕├ï┼ô├à┬á Sentiment")
++            st.subheader("≡ƒÿè Sentiment")
+             c1, c2, c3 = st.columns(3)
+             c1.metric("Sentiment", result["sentiment"])
+             c2.metric("Polarity", round(result["polarity"], 3))
+             c3.metric("Subjectivity", round(result["subjectivity"], 3))
+ 
+-            st.subheader("├â┬░├à┬╕├óΓé¼┼ô├é┬¥ Text Statistics")
++            st.subheader("≡ƒôè Text Statistics")
+             c1, c2, c3, c4 = st.columns(4)
+             c1.metric("Characters", stats["characters"])
+             c2.metric("Words", stats["words"])
+             c3.metric("Unique Words", stats["unique_words"])
+             c4.metric("Sentences", stats["sentences"])
+ 
+-            st.subheader("├â┬░├à┬╕├óΓé¼┬¥├óΓé¼╦£ Top Keywords")
++            st.subheader("≡ƒöæ Top Keywords")
+             keyword_df = pd.DataFrame(
+                 keywords,
+                 columns=["Keyword", "Frequency"]
+@@ -835,7 +901,7 @@ elif page == "├â┬░├à┬╕├ï┼ô├à┬á Sentiment & NLP":
+                 hide_index=True
+             )
+ 
+-            st.subheader("├â┬░├à┬╕├é┬º├é┬á Advanced NLP Summary")
++            st.subheader("≡ƒºá Advanced NLP Summary")
+             st.json(summary)
+ 
+ 
+@@ -1055,9 +1121,9 @@ elif page == "├â┬░├à┬╕├ï┼ô├à┬á Sentiment & NLP":
+ # CUSTOMER SEGMENTATION
+ # ============================================================
+ 
+-elif page == "├â┬░├à┬╕├óΓé¼╦£├é┬Ñ Customer Segmentation":
++elif page == "\U0001F465 Customer Segmentation":
+ 
+-    st.header("├â┬░├à┬╕├óΓé¼╦£├é┬Ñ Customer Segmentation")
++    st.header("≡ƒæÑ Customer Segmentation")
+     st.write(
+         "Segment customers using Recency, Frequency and Monetary (RFM) analysis."
+     )
+@@ -1102,7 +1168,7 @@ elif page == "├â┬░├à┬╕├óΓé¼╦£├é┬Ñ Customer Segmentation":
+             )
+ 
+             if st.button(
+-                "├â┬░├à┬╕├óΓé¼╦£├é┬Ñ Run Customer Segmentation",
++                "≡ƒæÑ Run Customer Segmentation",
+                 type="primary"
+             ):
+                 try:
+@@ -1114,7 +1180,7 @@ elif page == "├â┬░├à┬╕├óΓé¼╦£├é┬Ñ Customer Segmentation":
+                         clusters
+                     )
+ 
+-                    st.subheader("├â┬░├à┬╕├óΓé¼┼ô├à┬á Customer Segments")
++                    st.subheader("≡ƒæÑ Customer Segments")
+                     st.dataframe(
+                         rfm,
+                         width="stretch",
+@@ -1123,7 +1189,7 @@ elif page == "├â┬░├à┬╕├óΓé¼╦£├é┬Ñ Customer Segmentation":
+ 
+                     summary = segmenter.segment_summary(rfm)
+ 
+-                    st.subheader("├â┬░├à┬╕├óΓé¼┼ô├ïΓÇá Segment Summary")
++                    st.subheader("≡ƒôè Segment Summary")
+                     st.dataframe(
+                         summary,
+                         width="stretch",
+@@ -1149,9 +1215,9 @@ elif page == "├â┬░├à┬╕├óΓé¼╦£├é┬Ñ Customer Segmentation":
+ # FRAUD DETECTION
+ # ============================================================
+ 
+-elif page == "├â┬░├à┬╕├à┬í├é┬¿ Fraud Detection":
++elif page == "\U0001F6A8 Fraud Detection":
+ 
+-    st.header("├â┬░├à┬╕├à┬í├é┬¿ Fraud Detection")
++    st.header("≡ƒÜ¿ Fraud Detection")
+     st.write(
+         "Train a Random Forest model to identify potentially fraudulent transactions."
+     )
+@@ -1177,7 +1243,7 @@ elif page == "├â┬░├à┬╕├à┬í├é┬¿ Fraud Detection":
+         )
+ 
+         if st.button(
+-            "├â┬░├à┬╕├à┬í├é┬¿ Train Fraud Model",
++            "≡ƒÜ¿ Train Fraud Model",
+             type="primary"
+         ):
+             try:
+@@ -1190,7 +1256,7 @@ elif page == "├â┬░├à┬╕├à┬í├é┬¿ Fraud Detection":
+                 c3.metric("Recall", f"{metrics['recall']:.2%}")
+                 c4.metric("F1 Score", f"{metrics['f1']:.2%}")
+ 
+-                st.subheader("├â┬░├à┬╕├óΓé¼┬¥├é┬ì Feature Importance")
++                st.subheader("≡ƒôè Feature Importance")
+                 importance = detector.feature_importance()
+                 st.dataframe(
+                     importance,
+@@ -1216,9 +1282,9 @@ elif page == "├â┬░├à┬╕├à┬í├é┬¿ Fraud Detection":
+ # SALES FORECASTING
+ # ============================================================
+ 
+-elif page == "├â┬░├à┬╕├óΓé¼┼ô├ïΓÇá Sales Forecasting":
++elif page == "\U0001F4C8 Sales Forecasting":
+ 
+-    st.header("├â┬░├à┬╕├óΓé¼┼ô├ïΓÇá Sales Forecasting")
++    st.header("≡ƒôê Sales Forecasting")
+     st.write(
+         "Analyze historical sales trends, moving averages and future sales."
+     )
+@@ -1258,7 +1324,7 @@ elif page == "├â┬░├à┬╕├óΓé¼┼ô├ïΓÇá Sales Forecasting":
+             )
+ 
+             if st.button(
+-                "├â┬░├à┬╕├óΓé¼┼ô├ïΓÇá Generate Forecast",
++                "≡ƒôê Generate Forecast",
+                 type="primary"
+             ):
+                 try:
+@@ -1306,19 +1372,19 @@ elif page == "├â┬░├à┬╕├óΓé¼┼ô├ïΓÇá Sales Forecasting":
+                         trend["direction"]
+                     )
+ 
+-                    st.subheader("├â┬░├à┬╕├óΓé¼┼ô├à┬á Historical Sales")
++                    st.subheader("≡ƒôè Historical Sales")
+                     historical_chart = prepared.set_index(date_col)[
+                         [sales_col]
+                     ]
+                     st.line_chart(historical_chart)
+ 
+-                    st.subheader("├â┬░├à┬╕├óΓé¼┼ô├óΓé¼┬░ Moving Average")
++                    st.subheader("≡ƒôë Moving Average")
+                     moving_chart = moving.set_index(date_col)[
+                         [sales_col, "Moving Average"]
+                     ]
+                     st.line_chart(moving_chart)
+ 
+-                    st.subheader("├â┬░├à┬╕├óΓé¼┬¥├é┬« Future Sales Forecast")
++                    st.subheader("≡ƒö« Future Sales Forecast")
+                     st.dataframe(
+                         forecast,
+                         width="stretch",
+@@ -1348,9 +1414,9 @@ elif page == "├â┬░├à┬╕├óΓé¼┼ô├ïΓÇá Sales Forecasting":
+ # BUSINESS ANALYTICS
+ # ============================================================
+ 
+-elif page == "├â┬░├à┬╕├óΓé¼┼ô├à┬á Business Analytics":
++elif page == "\U0001F4BC Business Analytics":
+ 
+-    st.header("├â┬░├à┬╕├óΓé¼┼ô├à┬á Business Analytics")
++    st.header("≡ƒÆ╝ Business Analytics")
+     st.write(
+         "Generate KPIs, group analysis, customer analysis and business insights."
+     )
+@@ -1383,7 +1449,7 @@ elif page == "├â┬░├à┬╕├óΓé¼┼ô├à┬á Business Analytics":
+             )
+ 
+             if st.button(
+-                "├â┬░├à┬╕├óΓé¼┼ô├à┬á Analyze Business Data",
++                "≡ƒôè Analyze Business Data",
+                 type="primary"
+             ):
+                 try:
+@@ -1400,14 +1466,14 @@ elif page == "├â┬░├à┬╕├óΓé¼┼ô├à┬á Business Analytics":
+                         summary["total_numeric_columns"]
+                     )
+ 
+-                    st.subheader("├â┬░├à┬╕├óΓé¼Γäó├é┬░ KPI Analysis")
++                    st.subheader("KPI Analysis")
+                     st.json(kpi)
+ 
+-                    st.subheader("├â┬░├à┬╕├óΓé¼Γäó├é┬í Business Insights")
++                    st.subheader("Business Insights")
+                     for insight in insights:
+                         st.info(insight)
+ 
+-                    st.subheader("├â┬░├à┬╕├à┬í├é┬¿ Outlier Analysis")
++                    st.subheader("Outlier Analysis")
+                     outliers = business.detect_outliers(value_col)
+                     st.write(
+                         f"Outliers detected: **{outliers['count']}**"
+@@ -1440,9 +1506,9 @@ elif page == "├â┬░├à┬╕├óΓé¼┼ô├à┬á Business Analytics":
+ # EDA & STATISTICS
+ # ============================================================
+ 
+-elif page == "├â┬░├à┬╕├óΓé¼┬¥├é┬¼ EDA & Statistics":
++elif page == "≡ƒôï EDA & Statistics":
+ 
+-    st.header("├â┬░├à┬╕├óΓé¼┬¥├é┬¼ EDA & Statistics")
++    st.header("≡ƒôï EDA & Statistics")
+     st.write(
+         "Explore data quality, descriptive statistics, correlations and distributions."
+     )
+@@ -1467,26 +1533,26 @@ elif page == "├â┬░├à┬╕├óΓé¼┬¥├é┬¼ EDA & Statistics":
+         c3.metric("Missing Values", summary["missing_values"])
+         c4.metric("Duplicates", summary["duplicate_rows"])
+ 
+-        st.subheader("├â┬░├à┬╕├óΓé¼╦£├óΓÇÜ┬¼ Dataset Preview")
++        st.subheader("≡ƒôï Dataset Preview")
+         st.dataframe(
+             data.head(20),
+             width="stretch",
+             hide_index=True
+         )
+ 
+-        st.subheader("├â┬░├à┬╕├óΓé¼┼ô├óΓé¼┬╣ Data Types")
++        st.subheader("≡ƒº╛ Data Types")
+         st.dataframe(
+             eda.data_types().rename("Data Type").to_frame(),
+             width="stretch"
+         )
+ 
+-        st.subheader("├â┬░├à┬╕├óΓé¼┼ô├à┬á Descriptive Statistics")
++        st.subheader("≡ƒôè Descriptive Statistics")
+         st.dataframe(
+             stats.numeric_summary(),
+             width="stretch"
+         )
+ 
+-        st.subheader("├â┬░├à┬╕├óΓé¼┬¥├óΓé¼ΓÇ¥ Correlation Matrix")
++        st.subheader("≡ƒöù Correlation Matrix")
+         correlation = eda.correlation()
+         if not correlation.empty:
+             st.dataframe(
+@@ -1500,7 +1566,7 @@ elif page == "├â┬░├à┬╕├óΓé¼┬¥├é┬¼ EDA & Statistics":
+         categorical_columns = eda.categorical_columns()
+ 
+         if numeric_columns:
+-            st.subheader("├â┬░├à┬╕├óΓé¼┼ô├ïΓÇá Numeric Visualization")
++            st.subheader("≡ƒôè Numeric Visualization")
+             selected_numeric = st.selectbox(
+                 "Select numeric column",
+                 numeric_columns,
+@@ -1514,7 +1580,7 @@ elif page == "├â┬░├à┬╕├óΓé¼┬¥├é┬¼ EDA & Statistics":
+             st.plotly_chart(fig, width="stretch")
+ 
+         if categorical_columns:
+-            st.subheader("├â┬░├à┬╕├óΓé¼┼ô├à┬á Categorical Visualization")
++            st.subheader("≡ƒôè Categorical Visualization")
+             selected_category = st.selectbox(
+                 "Select categorical column",
+                 categorical_columns,
+@@ -1535,9 +1601,9 @@ elif page == "├â┬░├à┬╕├óΓé¼┬¥├é┬¼ EDA & Statistics":
+ # MACHINE LEARNING
+ # ============================================================
+ 
+-elif page == "├â┬░├à┬╕├é┬ñ├óΓé¼ΓÇ£ Machine Learning":
++elif page == "≡ƒôè Machine Learning":
+ 
+-    st.header("├â┬░├à┬╕├é┬ñ├óΓé¼ΓÇ£ Machine Learning")
++    st.header("≡ƒôè Machine Learning")
+     st.write(
+         "Train classification or regression models on uploaded datasets."
+     )
+@@ -1587,7 +1653,7 @@ elif page == "├â┬░├à┬╕├é┬ñ├óΓé¼ΓÇ£ Machine Learning":
+             )
+ 
+         if st.button(
+-            "├â┬░├à┬╕├é┬ñ├óΓé¼ΓÇ£ Train Machine Learning Model",
++            "≡ƒñû Train Machine Learning Model",
+             type="primary"
+         ):
+             try:
+@@ -1652,9 +1718,9 @@ elif page == "├â┬░├à┬╕├é┬ñ├óΓé¼ΓÇ£ Machine Learning":
+ # KNOWLEDGE GRAPH
+ # ============================================================
+ 
+-elif page == "├â┬░├à┬╕├óΓé¼┬ó├é┬╕├â┬»├é┬╕├é┬Å Knowledge Graph":
++elif page == "\U0001F578 Knowledge Graph":
+ 
+-    st.header("├â┬░├à┬╕├óΓé¼┬ó├é┬╕├â┬»├é┬╕├é┬Å Interactive Knowledge Graph")
++    st.header("≡ƒò╕∩╕Å Interactive Knowledge Graph")
+     st.write(
+         "Explore relationships between conversations, speakers, "
+         "languages, events and transcripts."
+@@ -1796,8 +1862,8 @@ elif page == "├â┬░├à┬╕├óΓé¼┬ó├é┬╕├â┬»├é┬╕├é┬Å Knowledge Graph":
+             )
+ 
+             col1, col2 = st.columns(2)
+-            col1.metric("├â┬░├à┬╕├óΓé¼┬¥├é┬╡ Nodes", len(nodes))
+-            col2.metric("├â┬░├à┬╕├óΓé¼┬¥├óΓé¼ΓÇ¥ Relationships", len(edges))
++            col1.metric("Nodes", len(nodes))
++            col2.metric("Relationships", len(edges))
+ 
+     except ImportError:
+         st.error("streamlit-agraph is not installed.")
+@@ -1810,9 +1876,9 @@ elif page == "├â┬░├à┬╕├óΓé¼┬ó├é┬╕├â┬»├é┬╕├é┬Å Knowledge Graph":
+ # CONVERSATION DATABASE
+ # ============================================================
+ 
+-elif page == "├â┬░├à┬╕├óΓé¼Γäó├é┬╛ Conversation Database":
++elif page == "\U0001F5C4 Conversation Database":
+ 
+-    st.header("├â┬░├à┬╕├óΓé¼Γäó├é┬╛ Conversation Database")
++    st.header("Conversation Database")
+ 
+     if df.empty:
+         st.info("No conversations stored.")
+@@ -1826,12 +1892,12 @@ elif page == "├â┬░├à┬╕├óΓé¼Γäó├é┬╛ Conversation Database":
+         )
+ 
+         st.markdown("---")
+-        st.subheader("├â┬░├à┬╕├óΓé¼┼ô├é┬Ñ Export Database")
++        st.subheader("Export Database")
+ 
+         csv_data = df.to_csv(index=False)
+ 
+         st.download_button(
+-            label="├â┬ó├é┬¼├óΓé¼┬í├â┬»├é┬╕├é┬Å Download CSV",
++            label="Download CSV",
+             data=csv_data,
+             file_name="voxintel_conversations.csv",
+             mime="text/csv"
+@@ -1842,14 +1908,14 @@ elif page == "├â┬░├à┬╕├óΓé¼Γäó├é┬╛ Conversation Database":
+ # CONVERSATION ANALYTICS
+ # ============================================================
+ 
+-elif page == "├â┬░├à┬╕├óΓé¼┼ô├ïΓÇá Analytics":
++elif page == "\U0001F4CA Analytics":
+ 
+-    st.header("├â┬░├à┬╕├óΓé¼┼ô├ïΓÇá Conversation Analytics")
++    st.header("Conversation Analytics")
+ 
+     if df.empty:
+         st.info("No conversation data available.")
+     else:
+-        st.subheader("├â┬░├à┬╕├àΓÇÖ├é┬É Language Analytics")
++        st.subheader("Language Analytics")
+ 
+         language_distribution = (
+             df["language"]
+@@ -1871,7 +1937,7 @@ elif page == "├â┬░├à┬╕├óΓé¼┼ô├ïΓÇá Analytics":
+             )
+ 
+         st.markdown("---")
+-        st.subheader("├â┬░├à┬╕├óΓé¼╦£├é┬ñ Speaker Analytics")
++        st.subheader("≡ƒôè Speaker Analytics")
+ 
+         speaker_distribution = (
+             df["speaker"]
+@@ -1893,7 +1959,7 @@ elif page == "├â┬░├à┬╕├óΓé¼┼ô├ïΓÇá Analytics":
+             )
+ 
+         st.markdown("---")
+-        st.subheader("├â┬░├à┬╕├óΓé¼┼ô├é┬¥ Conversation Length")
++        st.subheader("≡ƒôÅ Conversation Length")
+ 
+         word_counts = [
+             len(str(text).split())
+@@ -1910,7 +1976,7 @@ elif page == "├â┬░├à┬╕├óΓé¼┼ô├ïΓÇá Analytics":
+         )
+ 
+         st.markdown("---")
+-        st.subheader("├â┬░├à┬╕├é┬º├é┬á Event Analytics")
++        st.subheader("≡ƒôà Event Analytics")
+ 
+         counts = event_counts(df)
+ 
+@@ -1940,12 +2006,12 @@ elif page == "├â┬░├à┬╕├óΓé¼┼ô├ïΓÇá Analytics":
+ st.markdown("---")
+ 
+ st.caption(
+-    "VOXINTEL ├â┬ó├óΓÇÜ┬¼├óΓé¼┬¥ AI-Powered Multilingual Conversation & "
++    "VOXINTEL - AI-Powered Multilingual Conversation & "
+     "Customer Intelligence Platform"
+ )
+ 
+ st.caption(
+-    "Speech ├â┬ó├óΓé¼┬á├óΓé¼Γäó Text ├â┬ó├óΓé¼┬á├óΓé¼Γäó Language ├â┬ó├óΓé¼┬á├óΓé¼Γäó Speaker ├â┬ó├óΓé¼┬á├óΓé¼Γäó Events ├â┬ó├óΓé¼┬á├óΓé¼Γäó "
+-    "Memory ├â┬ó├óΓé¼┬á├óΓé¼Γäó Database ├â┬ó├óΓé¼┬á├óΓé¼Γäó NLP ├â┬ó├óΓé¼┬á├óΓé¼Γäó Customer Intelligence ├â┬ó├óΓé¼┬á├óΓé¼Γäó "
+-    "Data Science ├â┬ó├óΓé¼┬á├óΓé¼Γäó Business Insights"
++    "Speech > Text > Language > Speaker > Events > "
++    "Memory > Database > NLP > Customer Intelligence > "
++    "Data Science > Business Insights"
+ )
